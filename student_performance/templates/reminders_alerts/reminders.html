@@ -1,0 +1,56 @@
+{% extends 'users/base.html' %}
+{% block title %}Daily Reminders and Alerts{% endblock %}
+{% block content %}
+<h2>⏰ Daily Reminders & Study Alerts</h2>
+
+<a href="{% url 'add_reminder' %}" style="display: inline-block; padding: 12px 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">
+    + New Reminder
+</a>
+
+<div class="grid" style="margin: 2rem 0;">
+    <a href="{% url 'reminders' %}" style="text-decoration: none; color: inherit;">
+        <div style="padding: 20px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);">
+            <div style="font-size: 2.5em; margin-bottom: 0.5rem;">📋</div>
+            <h3 style="color: white; margin: 0;">My Reminders</h3>
+        </div>
+    </a>
+    
+    <a href="{% url 'alerts' %}" style="text-decoration: none; color: inherit;">
+        <div style="padding: 20px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(245, 87, 108, 0.2);">
+            <div style="font-size: 2.5em; margin-bottom: 0.5rem;">🔔</div>
+            <h3 style="color: white; margin: 0;">Early Alerts</h3>
+            {% if unread_count > 0 %}
+                <p style="margin: 0.5rem 0; font-size: 1.2em; font-weight: bold;">{{ unread_count }} new</p>
+            {% endif %}
+        </div>
+    </a>
+    
+    <a href="{% url 'progress' %}" style="text-decoration: none; color: inherit;">
+        <div style="padding: 20px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(79, 172, 254, 0.2);">
+            <div style="font-size: 2.5em; margin-bottom: 0.5rem;">📊</div>
+            <h3 style="color: white; margin: 0;">Progress Status</h3>
+        </div>
+    </a>
+</div>
+
+<div style="background: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); margin: 2rem 0;">
+    <h3 style="color: #667eea; margin-bottom: 1.5rem;">📆 Upcoming Reminders</h3>
+    
+    {% for reminder in pending_reminders %}
+    <div style="padding: 15px; border-left: 5px solid #667eea; background: linear-gradient(to right, rgba(102, 126, 234, 0.05), white); margin-bottom: 12px; border-radius: 8px;">
+        <h4 style="margin: 0 0 0.5rem 0; color: #1a1a2e;">{{ reminder.title }}</h4>
+        <p style="margin: 0.5rem 0; color: #666;">{{ reminder.description }}</p>
+        <p style="margin: 0; font-size: 0.9em; color: #999;">
+            ⏱️ Reminder at: <strong>{{ reminder.reminder_date|date:"M d, Y g:i A" }}</strong>
+        </p>
+    </div>
+    {% empty %}
+    <div style="padding: 2rem; text-align: center; background: #f8f9ff; border-radius: 8px;">
+        <p style="color: #666; margin: 0;">✓ No pending reminders!</p>
+        <p style="color: #999; margin: 0.5rem 0;">
+            <a href="{% url 'add_reminder' %}" style="color: #667eea; font-weight: 600;">Add a reminder</a> to stay on track!
+        </p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

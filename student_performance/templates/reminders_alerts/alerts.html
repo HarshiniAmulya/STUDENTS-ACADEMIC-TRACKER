@@ -1,0 +1,47 @@
+{% extends 'users/base.html' %}
+{% block title %}Early Alerts{% endblock %}
+{% block content %}
+<h2>Early Alerts & Notifications</h2>
+
+<p style="color: #666; margin-bottom: 20px;">
+    <strong>{{ alerts.count }}</strong> alert(s) • 
+    <strong>{{ unread_count }}</strong> unread
+</p>
+
+<div>
+    {% for alert in alerts %}
+    <div style="padding: 15px; border-left: 4px solid {% if alert.alert_type == 'low_attendance' %}#dc3545{% elif alert.alert_type == 'low_performance' %}#fd7e14{% elif alert.alert_type == 'pending_task' %}#ffc107{% else %}#17a2b8{% endif %}; background-color: {% if alert.alert_type == 'low_attendance' %}#ffe5e6{% elif alert.alert_type == 'low_performance' %}#fff3e0{% elif alert.alert_type == 'pending_task' %}#fffbf0{% else %}#e1f5fe{% endif %}; margin-bottom: 10px; border-radius: 3px; {% if alert.is_read %}opacity: 0.7;{% endif %}">
+        <div style="display: flex; justify-content: space-between; align-items: start;">
+            <div style="flex: 1;">
+                <h4 style="margin: 0;">
+                    {% if alert.alert_type == 'low_attendance' %}
+                        📍 Low Attendance Alert
+                    {% elif alert.alert_type == 'low_performance' %}
+                        📉 Low Performance Alert
+                    {% elif alert.alert_type == 'pending_task' %}
+                        ⏰ Pending Task Alert
+                    {% else %}
+                        📚 Exam Coming Alert
+                    {% endif %}
+                </h4>
+                <p style="margin: 10px 0; color: #333;">{{ alert.message }}</p>
+                <p style="margin: 5px 0; font-size: 0.85em; color: #999;">{{ alert.created_at|date:"M d, Y H:i" }}</p>
+            </div>
+            <div style="padding-left: 10px;">
+                {% if not alert.is_read %}
+                    <span style="display: inline-block; padding: 5px 10px; background-color: #dc3545; color: white; border-radius: 3px; font-size: 0.8em;">NEW</span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p style="color: #666; padding: 20px; background-color: #f9f9f9; border-radius: 3px; text-align: center;">
+        ✓ No alerts! You're doing great!
+    </p>
+    {% endfor %}
+</div>
+
+<p style="margin-top: 20px; font-size: 0.9em; color: #666;">
+    💡 <strong>Teachers generate alerts</strong> if your attendance drops below 75%, performance decreases, or important deadlines are approaching. Check regularly to stay informed!
+</p>
+{% endblock %}

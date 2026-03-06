@@ -1,0 +1,76 @@
+{% extends 'users/base.html' %}
+{% block title %}Your Attendance{% endblock %}
+{% block content %}
+<h2>📋 Your Attendance Records</h2>
+
+<div class="grid" style="margin: 2rem 0;">
+    <div style="padding: 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white; text-align: center; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.2);">
+        <div style="font-size: 3em; margin-bottom: 0.5rem;">📚</div>
+        <p style="margin: 0; opacity: 0.9; font-weight: 500;">Total Classes</p>
+        <p style="font-size: 2.5em; margin: 0.5rem 0;">{{ total }}</p>
+    </div>
+    
+    <div style="padding: 25px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 15px; color: white; text-align: center; box-shadow: 0 8px 25px rgba(67, 233, 123, 0.2);">
+        <div style="font-size: 3em; margin-bottom: 0.5rem;">✓</div>
+        <p style="margin: 0; opacity: 0.9; font-weight: 500;">Classes Present</p>
+        <p style="font-size: 2.5em; margin: 0.5rem 0;">{{ present }}</p>
+    </div>
+    
+    <div style="padding: 25px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); border-radius: 15px; color: white; text-align: center; box-shadow: 0 8px 25px rgba(79, 172, 254, 0.2);">
+        <div style="font-size: 3em; margin-bottom: 0.5rem;">📊</div>
+        <p style="margin: 0; opacity: 0.9; font-weight: 500;">Attendance %</p>
+        <p style="font-size: 2.5em; margin: 0.5rem 0;">{{ percentage|floatformat:1 }}%</p>
+    </div>
+</div>
+
+{% if percentage >= 75 %}
+<div style="background: linear-gradient(135deg, #d4edda, #c3e6cb); border-left: 4px solid #28a745; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; color: #155724;">
+    <h4 style="margin: 0 0 0.5rem 0;">✓ Great Attendance!</h4>
+    <p style="margin: 0;">You're maintaining excellent attendance. Keep up the good work!</p>
+</div>
+{% elif percentage >= 50 %}
+<div style="background: linear-gradient(135deg, #fff3cd, #ffeaa7); border-left: 4px solid #ffc107; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; color: #856404;">
+    <h4 style="margin: 0 0 0.5rem 0;">⚠ Attention Required</h4>
+    <p style="margin: 0;">Your attendance is below the expected level. Try to attend more classes!</p>
+</div>
+{% else %}
+<div style="background: linear-gradient(135deg, #f8d7da, #f5c6cb); border-left: 4px solid #dc3545; padding: 1.5rem; border-radius: 8px; margin: 2rem 0; color: #721c24;">
+    <h4 style="margin: 0 0 0.5rem 0;">✗ Critical Alert</h4>
+    <p style="margin: 0;">Your attendance is critically low. Please consult with your instructor immediately!</p>
+</div>
+{% endif %}
+
+<div style="background: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); margin: 2rem 0;">
+    <h3 style="color: #667eea;">📅 Attendance History</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Section</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for record in attendance %}
+            <tr>
+                <td>{{ record.date }}</td>
+                <td><strong>{{ record.section.name }}</strong></td>
+                <td>
+                    {% if record.present %}
+                        <span style="background: #d4edda; color: #155724; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">✓ Present</span>
+                    {% else %}
+                        <span style="background: #f8d7da; color: #721c24; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">✗ Absent</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3" style="text-align: center; padding: 2rem; color: #999;">
+                    No attendance records yet.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends 'users/base.html' %}
+{% block title %}{{ subject }} Performance{% endblock %}
+{% block content %}
+<h2>{{ subject }} Performance Analysis</h2>
+
+<div style="padding: 20px; background-color: #f9f9f9; border-radius: 5px; margin-bottom: 20px;">
+    <p><strong>Average Score:</strong> <span style="font-size: 1.5em; color: #007bff;">{{ average|floatformat:1 }}%</span></p>
+</div>
+
+<h3>Performance History</h3>
+<table border="1" style="width: 100%; border-collapse: collapse;">
+    <tr>
+        <th>Date</th>
+        <th>Score</th>
+        <th>Status</th>
+    </tr>
+    {% for metric in metrics %}
+    <tr>
+        <td>{{ metric.date }}</td>
+        <td>{{ metric.test_score|floatformat:1 }}%</td>
+        <td>
+            {% if metric.test_score >= 70 %}
+                <span style="color: green;">✓ Good</span>
+            {% elif metric.test_score >= 50 %}
+                <span style="color: orange;">◐ Average</span>
+            {% else %}
+                <span style="color: red;">✗ Needs Improvement</span>
+            {% endif %}
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No data available for this subject yet.</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<a href="{% url 'analytics_dashboard' %}" style="margin-top: 20px; padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 3px; display: inline-block;">
+    ← Back to Analytics
+</a>
+{% endblock %}

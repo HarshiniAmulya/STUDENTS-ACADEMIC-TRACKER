@@ -1,0 +1,46 @@
+{% extends 'users/base.html' %}
+{% block title %}Login - Student Performance Predictor{% endblock %}
+{% block content %}
+<div style="max-width: 400px; margin: 3rem auto;">
+    <div style="background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);">
+        <h2 style="text-align: center; color: #667eea; margin-bottom: 2rem;">Welcome Back! 👋</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">Sign in to access your dashboard</p>
+        
+        <form method="post" style="margin: 0;">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert-danger">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label for="id_username" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">📧 Email or USN</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <span style="color: #dc3545; font-size: 0.9em;">{{ form.username.errors.0 }}</span>
+                {% endif %}
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <label for="id_password" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">🔒 Password</label>
+                {{ form.password }}
+                {% if form.password.errors %}
+                    <span style="color: #dc3545; font-size: 0.9em;">{{ form.password.errors.0 }}</span>
+                {% endif %}
+            </div>
+            
+            <button type="submit" style="width: 100%; padding: 12px; font-size: 1.1em;">
+                Login →
+            </button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 2rem; color: #666;">
+            Don't have an account? 
+            <a href="{% url 'register' %}" style="color: #667eea; font-weight: 600;">Register here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

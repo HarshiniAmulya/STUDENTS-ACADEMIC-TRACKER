@@ -1,0 +1,18 @@
+{% extends 'users/base.html' %}
+{% block title %}Mark Attendance{% endblock %}
+{% block content %}
+<h2>Mark Attendance</h2>
+
+<div style="margin: 20px 0;">
+    {% for section in sections %}
+    <div style="padding: 10px; border: 1px solid #ccc; margin-bottom: 10px; border-radius: 5px;">
+        <h3>{{ section.name }}</h3>
+        <a href="{% url 'mark_attendance' section.id %}" style="padding: 10px 20px; background color: #007bff; color: white; text-decoration: none; border-radius: 3px;">
+            Mark Attendance for {{ section.name }}
+        </a>
+    </div>
+    {% empty %}
+    <p>No sections assigned.</p>
+    {% endfor %}
+</div>
+{% endblock %}

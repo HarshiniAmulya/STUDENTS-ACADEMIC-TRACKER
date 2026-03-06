@@ -1,0 +1,70 @@
+{% extends 'users/base.html' %}
+{% block title %}AI Personal Study Plan{% endblock %}
+{% block content %}
+<h2>🎯 AI-Personalized Study Plan</h2>
+
+<a href="{% url 'add_study_task' %}" style="display: inline-block; padding: 12px 25px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-decoration: none; border-radius: 8px; font-weight: 600; margin-bottom: 2rem; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);">
+    + Add New Study Task
+</a>
+
+<div class="grid-2" style="margin: 2rem 0;">
+    <div style="padding: 25px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 15px; color: white; text-align: center; box-shadow: 0 8px 25px rgba(245, 87, 108, 0.2);">
+        <div style="font-size: 3em; margin-bottom: 0.5rem;">⏳</div>
+        <h3 style="color: white; margin: 0;">Pending Tasks</h3>
+        <p style="font-size: 2.5em; margin: 0.5rem 0; font-weight: bold;">{{ pending_tasks.count }}</p>
+    </div>
+    
+    <div style="padding: 25px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 15px; color: white; text-align: center; box-shadow: 0 8px 25px rgba(67, 233, 123, 0.2);">
+        <div style="font-size: 3em; margin-bottom: 0.5rem;">✅</div>
+        <h3 style="color: white; margin: 0;">Completed Tasks</h3>
+        <p style="font-size: 2.5em; margin: 0.5rem 0; font-weight: bold;">{{ completed_tasks.count }}</p>
+    </div>
+</div>
+
+<div style="background: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); margin: 2rem 0;">
+    <h3 style="color: #667eea; margin-bottom: 1.5rem;">📋 Pending Study Tasks</h3>
+    <div>
+        {% for task in pending_tasks %}
+        <div style="padding: 15px; border-left: 5px solid #f5576c; background: linear-gradient(to right, rgba(245, 87, 108, 0.05), white); margin-bottom: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center;">
+            <div style="flex: 1;">
+                <h4 style="margin: 0 0 0.5rem 0; color: #1a1a2e;">{{ task.subject }} - {{ task.topic }}</h4>
+                <p style="margin: 0; color: #666; font-size: 0.9em;">
+                    📅 Due: <strong>{{ task.due_date }}</strong> | 
+                    {% if task.priority == 'high' %}
+                        🔴 Priority: <strong style="color: #dc3545;">High</strong>
+                    {% elif task.priority == 'medium' %}
+                        🟡 Priority: <strong style="color: #ffc107;">Medium</strong>
+                    {% else %}
+                        🟢 Priority: <strong style="color: #28a745;">Low</strong>
+                    {% endif %}
+                </p>
+            </div>
+            <a href="{% url 'complete_task' task.id %}" style="padding: 10px 20px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; text-decoration: none; border-radius: 5px; font-weight: 600; white-space: nowrap; margin-left: 1rem;">
+                ✓ Mark Done
+            </a>
+        </div>
+        {% empty %}
+        <div style="padding: 2rem; text-align: center; background: #f8f9ff; border-radius: 8px;">
+            <p style="color: #666; font-size: 1.1em;">🎉 No pending tasks! You're all caught up!</p>
+            <a href="{% url 'add_study_task' %}" style="color: #667eea; font-weight: 600;">Add new tasks</a> to stay ahead in your studies.
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<div style="background: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+    <h3 style="color: #667eea; margin-bottom: 1.5rem;">✅ Completed Tasks</h3>
+    <div>
+        {% for task in completed_tasks %}
+        <div style="padding: 15px; border-left: 5px solid #28a745; background: linear-gradient(to right, rgba(40, 167, 69, 0.05), white); margin-bottom: 12px; border-radius: 8px; opacity: 0.8;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #1a1a2e; text-decoration: line-through;">{{ task.subject }} - {{ task.topic }}</h4>
+            <p style="margin: 0; color: #666; font-size: 0.9em;">✓ Completed on {{ task.updated_at|date:"M d, Y g:i A" }}</p>
+        </div>
+        {% empty %}
+        <div style="padding: 2rem; text-align: center; background: #f8f9ff; border-radius: 8px;">
+            <p style="color: #999;">No completed tasks yet. Complete your study tasks to build momentum!</p>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

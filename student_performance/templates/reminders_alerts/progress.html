@@ -1,0 +1,82 @@
+{% extends 'users/base.html' %}
+{% block title %}Progress Status Dashboard{% endblock %}
+{% block content %}
+<h2>📊 Overall Progress & Performance Dashboard</h2>
+
+<div class="grid-2" style="margin: 2rem 0;">
+    <div style="padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-radius: 15px; text-align: center; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);">
+        <div style="font-size: 3em; margin-bottom: 1rem;">⭐</div>
+        <h3 style="color: white; margin: 0 0 0.5rem 0; opacity: 0.9;">Overall Score</h3>
+        <p style="font-size: 3em; margin: 0; font-weight: bold;">{{ progress.overall_score|floatformat:1 }}%</p>
+    </div>
+    
+    <div style="padding: 30px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; border-radius: 15px; text-align: center; box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);">
+        <div style="font-size: 3em; margin-bottom: 1rem;">📍</div>
+        <h3 style="color: white; margin: 0 0 0.5rem 0; opacity: 0.9;">Attendance</h3>
+        <p style="font-size: 3em; margin: 0; font-weight: bold;">{{ progress.attendance_percentage|floatformat:1 }}%</p>
+    </div>
+    
+    <div style="padding: 30px; background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; border-radius: 15px; text-align: center; box-shadow: 0 8px 25px rgba(79, 172, 254, 0.3);">
+        <div style="font-size: 3em; margin-bottom: 1rem;">⏱️</div>
+        <h3 style="color: white; margin: 0 0 0.5rem 0; opacity: 0.9;">Study Hours/Week</h3>
+        <p style="font-size: 3em; margin: 0; font-weight: bold;">{{ progress.study_hours_this_week|floatformat:1 }}h</p>
+    </div>
+    
+    <div style="padding: 30px; background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; border-radius: 15px; text-align: center; box-shadow: 0 8px 25px rgba(67, 233, 123, 0.3);">
+        <div style="font-size: 3em; margin-bottom: 1rem;">✅</div>
+        <h3 style="color: white; margin: 0 0 0.5rem 0; opacity: 0.9;">Tasks Completed</h3>
+        <p style="font-size: 3em; margin: 0; font-weight: bold;">{{ progress.tasks_completed }}</p>
+    </div>
+</div>
+
+<div style="background: white; border-radius: 15px; padding: 2.5rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); margin: 2rem 0;">
+    <h3 style="color: #667eea; margin-bottom: 2rem;">⭐ Performance Analysis & Recommendations</h3>
+    
+    <div style="display: grid; grid-template-columns: 1fr; gap: 1rem;">
+        {% if progress.attendance_percentage >= 75 %}
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #d4edda, #c3e6cb); border-left: 5px solid #28a745; border-radius: 8px; color: #155724;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #155724;">✓ Excellent Attendance!</h4>
+            <p style="margin: 0;">You're maintaining excellent attendance. Keep up the great work and continue your strong commitment!</p>
+        </div>
+        {% else %}
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #f8d7da, #f5c6cb); border-left: 5px solid #dc3545; border-radius: 8px; color: #721c24;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #721c24;">⚠ Attendance Alert</h4>
+            <p style="margin: 0;">Your attendance is below 75%. Focus on attending all classes to avoid academic consequences.</p>
+        </div>
+        {% endif %}
+        
+        {% if progress.overall_score >= 70 %}
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #d4edda, #c3e6cb); border-left: 5px solid #28a745; border-radius: 8px; color: #155724;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #155724;">✓ Good Academic Performance!</h4>
+            <p style="margin: 0;">Your performance is solid! Continue with your current study routine and don't hesitate to explore advanced topics.</p>
+        </div>
+        {% else %}
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #fff3cd, #ffeaa7); border-left: 5px solid #ffc107; border-radius: 8px; color: #856404;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #856404;">📈 Improve Your Score</h4>
+            <p style="margin: 0;">Your score is below 70%. Increase study hours, focus on weak areas, and use our CoPilot notes for better understanding.</p>
+        </div>
+        {% endif %}
+        
+        {% if progress.study_hours_this_week >= 10 %}
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #d4edda, #c3e6cb); border-left: 5px solid #28a745; border-radius: 8px; color: #155724;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #155724;">✓ Great Study Commitment!</h4>
+            <p style="margin: 0;">You're investing excellent time in learning. This dedication will definitely pay off in your academic results!</p>
+        </div>
+        {% else %}
+        <div style="padding: 1.5rem; background: linear-gradient(135deg, #fff3cd, #ffeaa7); border-left: 5px solid #ffc107; border-radius: 8px; color: #856404;">
+            <h4 style="margin: 0 0 0.5rem 0; color: #856404;">💡 Study Hours Short</h4>
+            <p style="margin: 0;">Try to study at least 10 hours per week for better results. Use your study plan to schedule regular sessions!</p>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<div style="background: linear-gradient(135deg, #f8f9ff, #f0f8ff); border-radius: 15px; padding: 2rem; margin-top: 2rem; text-align: center;">
+    <p style="color: #666; margin: 0; font-size: 0.95em;">
+        <strong>📌 Last Updated:</strong> {{ progress.last_updated|date:"M d, Y g:i A" }}
+    </p>
+    <p style="color: #999; margin: 0.5rem 0 0 0; font-size: 0.9em;">
+        This dashboard updates automatically as you complete tasks and attend classes.
+    </p>
+</div>
+{% endblock %}

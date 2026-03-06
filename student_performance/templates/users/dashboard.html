@@ -1,0 +1,111 @@
+{% extends 'users/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1 style="font-size: 3em; color: white; text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">
+        {% if profile_type == 'student' %}
+            📚 Student Dashboard
+        {% elif profile_type == 'parent' %}
+            👨‍👩‍👧 Parent Dashboard
+        {% elif profile_type == 'teacher' %}
+            👨‍🏫 Teacher Dashboard
+        {% else %}
+            🎯 Dashboard
+        {% endif %}
+    </h1>
+    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.2em;">Welcome back, {{ user.first_name|default:user.username }}!</p>
+    {% if not profile_type %}
+        <p style="color: #ffeb3b; font-weight: bold; margin-top: 1rem;">
+            ⚠ No profile type detected. Please register again or contact support.
+        </p>
+    {% endif %}
+</div>
+
+{% if profile_type == 'student' or profile_type == 'parent' %}
+<div class="grid">
+    <a href="{% url 'attendance' %}" style="text-decoration: none; color: inherit;">
+        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 2rem; cursor: pointer;">
+            <div style="font-size: 3em; margin-bottom: 1rem;">📋</div>
+            <h3 style="color: white; margin: 0;">Attendance Tracker</h3>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">View your attendance records and percentage</p>
+        </div>
+    </a>
+    
+    <a href="{% url 'notes_list' %}" style="text-decoration: none; color: inherit;">
+        <div class="card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white; text-align: center; padding: 2rem; cursor: pointer;">
+            <div style="font-size: 3em; margin-bottom: 1rem;">🤖</div>
+            <h3 style="color: white; margin: 0;">CoPilot Notes</h3>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">AI-powered note summarization & analysis</p>
+        </div>
+    </a>
+    
+    <a href="{% url 'analytics_dashboard' %}" style="text-decoration: none; color: inherit;">
+        <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; text-align: center; padding: 2rem; cursor: pointer;">
+            <div style="font-size: 3em; margin-bottom: 1rem;">📊</div>
+            <h3 style="color: white; margin: 0;">Learning Analytics</h3>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">Track your study progress and performance</p>
+        </div>
+    </a>
+    
+    <a href="{% url 'study_plan' %}" style="text-decoration: none; color: inherit;">
+        <div class="card" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); color: white; text-align: center; padding: 2rem; cursor: pointer;">
+            <div style="font-size: 3em; margin-bottom: 1rem;">🎯</div>
+            <h3 style="color: white; margin: 0;">Study Plan</h3>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">AI-personalized study tasks and planning</p>
+        </div>
+    </a>
+    
+    <a href="{% url 'reminders' %}" style="text-decoration: none; color: inherit;">
+        <div class="card" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; text-align: center; padding: 2rem; cursor: pointer;">
+            <div style="font-size: 3em; margin-bottom: 1rem;">⏰</div>
+            <h3 style="color: white; margin: 0;">Daily Reminders</h3>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">Set and manage study reminders</p>
+        </div>
+    </a>
+    
+    <a href="{% url 'progress' %}" style="text-decoration: none; color: inherit;">
+        <div class="card" style="background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%); color: #333; text-align: center; padding: 2rem; cursor: pointer;">
+            <div style="font-size: 3em; margin-bottom: 1rem;">⚡</div>
+            <h3 style="color: #333; margin: 0;">Progress & Alerts</h3>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">View status and get early alerts</p>
+        </div>
+    </a>
+</div>
+
+{% elif profile_type == 'teacher' %}
+<div class="grid">
+    <a href="{% url 'attendance' %}" style="text-decoration: none; color: inherit;">
+        <div class="card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; text-align: center; padding: 2rem; cursor: pointer;">
+            <div style="font-size: 3em; margin-bottom: 1rem;">📋</div>
+            <h3 style="color: white; margin: 0;">Track Attendance</h3>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">Mark and manage attendance for sections</p>
+        </div>
+    </a>
+    
+    <a href="#" style="text-decoration: none; color: inherit;">
+        <div class="card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white; text-align: center; padding: 2rem; cursor: pointer;">
+            <div style="font-size: 3em; margin-bottom: 1rem;">📊</div>
+            <h3 style="color: white; margin: 0;">Class Analytics</h3>
+            <p style="margin-top: 0.5rem; opacity: 0.9;">View class performance insights</p>
+        </div>
+    </a>
+</div>
+{% endif %}
+
+<div style="background: white; padding: 2rem; border-radius: 10px; margin-top: 3rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);">
+    <h3 style="color: #667eea;">💡 Quick Tips</h3>
+    <ul style="line-height: 2.5;">
+        {% if profile_type == 'student' or profile_type == 'parent' %}
+            <li style="padding: 0.5rem 0;">📚 Upload your notes to get AI-powered summaries and exam-focused topics</li>
+            <li style="padding: 0.5rem 0;">📊 Monitor your learning analytics to identify weak areas</li>
+            <li style="padding: 0.5rem 0;">🎯 Create a personalized study plan to stay organized</li>
+            <li style="padding: 0.5rem 0;">⏰ Set daily reminders to maintain consistent study habits</li>
+            <li style="padding: 0.5rem 0;">⚡ Check early alerts to address any performance issues immediately</li>
+        {% else %}
+            <li style="padding: 0.5rem 0;">📋 Regularly update attendance for accurate tracking</li>
+            <li style="padding: 0.5rem 0;">📊 Review class analytics to identify struggling students</li>
+            <li style="padding: 0.5rem 0;">🔔 Generate alerts to help students improve academically</li>
+        {% endif %}
+    </ul>
+</div>
+{% endblock %}

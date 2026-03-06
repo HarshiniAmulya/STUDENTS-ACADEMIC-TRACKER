@@ -1,0 +1,18 @@
+{% extends 'users/base.html' %}
+{% block title %}Upload Notes{% endblock %}
+{% block content %}
+<h2>Upload Study Notes</h2>
+
+<form method="post" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" style="padding: 10px 20px; background-color: #007bff; color: white; border: none; border-radius: 3px; cursor: pointer;">
+        Upload Notes
+    </button>
+</form>
+
+<p style="margin-top: 20px; color: #666; font-size: 0.9em;">
+    <strong>Supported formats:</strong> .txt, .pdf (text content), .docx<br>
+    The AI CoPilot will summarize your notes and extract important topics for exam preparation.
+</p>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'users/base.html' %}
+{% block title %}Learning Analytics Dashboard{% endblock %}
+{% block content %}
+<h2>📊 Digital Learning Analytics Dashboard</h2>
+
+<div class="grid-2" style="margin: 3rem 0;">
+    <div style="padding: 30px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 15px; color: white; text-align: center; box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);">
+        <div style="font-size: 3.5em; margin-bottom: 1rem;">⏱️</div>
+        <h3 style="color: white; margin: 0 0 0.5rem 0;">Total Study Hours</h3>
+        <p style="font-size: 2.5em; margin: 0; font-weight: bold;">{{ analytics.total_study_hours|floatformat:1 }}h</p>
+    </div>
+    
+    <div style="padding: 30px; background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); border-radius: 15px; color: white; text-align: center; box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);">
+        <div style="font-size: 3.5em; margin-bottom: 1rem;">⭐</div>
+        <h3 style="color: white; margin: 0 0 0.5rem 0;">Average Score</h3>
+        <p style="font-size: 2.5em; margin: 0; font-weight: bold;">{{ analytics.average_score|floatformat:1 }}%</p>
+    </div>
+</div>
+
+<div style="background: white; border-radius: 15px; padding: 2rem; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); margin: 2rem 0;">
+    <h3>📈 Recent Performance Metrics</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>📅 Date</th>
+                <th>📚 Subject</th>
+                <th>📊 Score</th>
+                <th>💡 Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for metric in metrics %}
+            <tr>
+                <td>{{ metric.date }}</td>
+                <td>
+                    <a href="{% url 'subject_performance' metric.subject %}" style="color: #667eea; font-weight: 600;">
+                        {{ metric.subject }}
+                    </a>
+                </td>
+                <td style="font-weight: 600;">{{ metric.test_score|floatformat:1 }}%</td>
+                <td>
+                    {% if metric.test_score >= 80 %}
+                        <span style="background: #d4edda; color: #155724; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">✓ Excellent</span>
+                    {% elif metric.test_score >= 60 %}
+                        <span style="background: #fff3cd; color: #856404; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">◐ Good</span>
+                    {% else %}
+                        <span style="background: #f8d7da; color: #721c24; padding: 0.5rem 1rem; border-radius: 20px; font-weight: 600;">✗ Needs Work</span>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center; padding: 2rem; color: #999;">
+                    📊 No performance data available yet. Complete some assessments to see your analytics!
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); border-radius: 15px; padding: 2rem; color: white; margin-top: 2rem; box-shadow: 0 4px 15px rgba(67, 233, 123, 0.2);">
+    <h3 style="color: white;">💡 Performance Tips</h3>
+    <ul style="line-height: 2.5;">
+        <li>Keep studying regularly to maintain consistent performance</li>
+        <li>Focus on subjects where your scores are lower</li>
+        <li>Review your study hours to ensure adequate focus time</li>
+        <li>Set realistic goals to improve your average score</li>
+    </ul>
+</div>
+{% endblock %}

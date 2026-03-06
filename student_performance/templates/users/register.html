@@ -1,0 +1,85 @@
+{% extends 'users/base.html' %}
+{% block title %}Register - Student Performance Predictor{% endblock %}
+{% block content %}
+<div style="max-width: 500px; margin: 2rem auto;">
+    <div style="background: white; padding: 2.5rem; border-radius: 15px; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);">
+        <h2 style="text-align: center; color: #667eea; margin-bottom: 1rem;">Create Your Account 🚀</h2>
+        <p style="text-align: center; color: #666; margin-bottom: 2rem;">Join the performance prediction platform</p>
+        
+        <form method="post" style="margin: 0;">
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <div class="alert-danger">
+                    {% for error in form.non_field_errors %}
+                        <p>{{ error }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label for="id_username" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">👤 Username</label>
+                {{ form.username }}
+                {% if form.username.errors %}
+                    <span style="color: #dc3545; font-size: 0.9em;">{{ form.username.errors.0 }}</span>
+                {% endif %}
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label for="id_email" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">📧 College Email</label>
+                {{ form.email }}
+                {% if form.email.errors %}
+                    <span style="color: #dc3545; font-size: 0.9em;">{{ form.email.errors.0 }}</span>
+                {% endif %}
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label for="id_usn" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">📚 USN (if student)</label>
+                {{ form.usn }}
+                {% if form.usn.errors %}
+                    <span style="color: #dc3545; font-size: 0.9em;">{{ form.usn.errors.0 }}</span>
+                {% endif %}
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-weight: 600; margin-bottom: 1rem;">👥 I am a:</label>
+                <div style="display: flex; gap: 1rem;">
+                    {% for radio in form.user_type %}
+                        <label style="display: flex; align-items: center; font-weight: normal; margin: 0;">
+                            {{ radio.tag }}
+                            <span style="margin-left: 0.5rem;">{{ radio.choice_label }}</span>
+                        </label>
+                    {% endfor %}
+                </div>
+                {% if form.user_type.errors %}
+                    <span style="color: #dc3545; font-size: 0.9em;">{{ form.user_type.errors.0 }}</span>
+                {% endif %}
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label for="id_password1" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">🔒 Password</label>
+                {{ form.password1 }}
+                {% if form.password1.errors %}
+                    <span style="color: #dc3545; font-size: 0.9em;">{{ form.password1.errors.0 }}</span>
+                {% endif %}
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <label for="id_password2" style="display: block; font-weight: 600; margin-bottom: 0.5rem;">🔐 Confirm Password</label>
+                {{ form.password2 }}
+                {% if form.password2.errors %}
+                    <span style="color: #dc3545; font-size: 0.9em;">{{ form.password2.errors.0 }}</span>
+                {% endif %}
+            </div>
+            
+            <button type="submit" style="width: 100%; padding: 12px; font-size: 1.1em;">
+                Create Account →
+            </button>
+        </form>
+        
+        <p style="text-align: center; margin-top: 2rem; color: #666;">
+            Already have an account? 
+            <a href="{% url 'login' %}" style="color: #667eea; font-weight: 600;">Login here</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

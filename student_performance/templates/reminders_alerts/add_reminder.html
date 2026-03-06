@@ -1,0 +1,18 @@
+{% extends 'users/base.html' %}
+{% block title %}Create New Reminder{% endblock %}
+{% block content %}
+<h2>Set a Study Reminder</h2>
+
+<form method="post" style="max-width: 500px;">
+    {% csrf_token %}
+    <div style="margin-bottom: 15px;">
+        {{ form.as_p }}
+    </div>
+    <button type="submit" style="padding: 10px 20px; background-color: #28a745; color: white; border: none; border-radius: 3px; cursor: pointer;">
+        Create Reminder
+    </button>
+    <a href="{% url 'reminders' %}" style="margin-left: 10px; padding: 10px 20px; background-color: #6c757d; color: white; text-decoration: none; border-radius: 3px; display: inline-block;">
+        Cancel
+    </a>
+</form>
+{% endblock %}
